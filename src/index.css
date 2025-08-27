@@ -1,0 +1,427 @@
+/* ===== Body & Global ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3a8a, #6d28d9, #db2777);
+  color: #f9f9f9;
+  min-height: 100vh;
+  transition: background 0.5s ease-in-out;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ===== Header ===== */
+header {
+  background: linear-gradient(124deg, #3b82f6, #8b5cf6, #ec4899);
+  color: white;
+  padding: 1.5rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 0.3rem 0;
+  background: linear-gradient(54deg, #facc15, #f472b6);
+  -webkit-background-clip: text; /* สำหรับ Chrome/Safari */
+  -webkit-text-fill-color: transparent; /* สำหรับ Chrome/Safari */
+  background-clip: text; /* สำหรับ Firefox */
+  color: transparent; /* สำหรับ Firefox */
+  animation: gradient-slide 3s ease infinite;
+}
+
+
+@keyframes gradient-slide {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+}
+
+/* ===== Booking Form ===== */
+form {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+}
+
+form input,
+form select {
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.75rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.05);
+  color: #f9f9f9;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: #f472b6;
+  box-shadow: 0 0 0 3px rgba(244,114,182,0.3);
+}
+
+form button {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: rgba(255,255,255,0.05);
+  color: #f3f4f6;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.75rem;
+  }
+  form input,
+  form select,
+  form button {
+    font-size: 0.95rem;
+  }
+  .container {
+    padding: 0.75rem;
+  }
+}
+
+/* ===== Navigation Menu ===== */
+nav a {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  transition: all 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #facc15, #f472b6);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff;
+  transform: scale(1.05);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Header Inputs & Icons ===== */
+
+/* Search Input Desktop */
+header input[type="text"] {
+  background-color: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  color: white;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+}
+
+header input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* Search Icon */
+header .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.7);
+  pointer-events: none;
+}
+
+/* Shopping Cart */
+header .cart-btn {
+  position: relative;
+  background-color: rgba(255,255,255,0.1);
+  padding: 0.75rem;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+}
+
+header .cart-btn:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+header .cart-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: #ef4444; /* red-500 */
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1.5s infinite;
+}
+
+/* Pulse animation for cart badge */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Navigation Menu Desktop */
+header nav a {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  transition: all 0.3s ease;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #facc15, #f472b6);
+  transition: width 0.3s ease;
+}
+
+header nav a:hover {
+  color: #fff;
+  transform: scale(1.05);
+}
+
+header nav a:hover::after {
+  width: 100%;
+}
+
+/* Mobile Menu Container */
+header .mobile-menu {
+  background-color: rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+/* Mobile Menu Links */
+header .mobile-menu a {
+  display: block;
+  color: rgba(255,255,255,0.9);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+header .mobile-menu a:hover {
+  color: white;
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* Mobile Search Input */
+header .mobile-menu input[type="text"] {
+  width: 100%;
+  background-color: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  color: white;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+header .mobile-menu input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* ===== Shopping Cart & Mobile Menu Buttons ===== */
+
+/* ปุ่มทั่วไป */
+header button {
+  background-color: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  border: none;
+  border-radius: 9999px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+header button:hover {
+  background-color: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+/* Shopping Cart Icon */
+header .cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Badge ของ Cart */
+header .cart-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: #ef4444; /* red-500 */
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1.5s infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Mobile Menu Button */
+header .mobile-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header .mobile-menu-btn:hover {
+  transform: scale(1.1);
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* Mobile Menu เปิดปิด */
+header .mobile-menu {
+  background-color: rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+/* ===== Dropdown Cart ===== */
+header .cart-dropdown {
+  position: absolute;
+  right: 0;
+  top: 3rem;
+  width: 16rem;
+  background-color: rgba(0,0,0,0.85);
+  color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+  z-index: 50;
+}
+
+/* เปิด dropdown */
+header .cart-dropdown.open {
+  transform: scaleY(1);
+}
+
+/* Items ใน dropdown */
+header .cart-dropdown .item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header .cart-dropdown .item:last-child {
+  border-bottom: none;
+}
+
+header .cart-dropdown .item:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* ===== Mobile Menu Slide Down ===== */
+header .mobile-menu {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+header .mobile-menu.open {
+  max-height: 500px; /* ปรับตามเนื้อหา */
+  padding: 0.5rem 0;
+}
